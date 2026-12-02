@@ -213,14 +213,18 @@
 
 "use client";
 
-import React, { useEffect, useRef } from "react";
+// import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { useTheme } from "../../../../ThemeContext";
+// import AnimatedText from "../Effects/AnimatedText";
 // import { SlSocialFacebook, SlSocialInstagram, SlSocialLinkedin, SlSocialTwitter } from "react-icons/sl";
 import { motion } from "framer-motion";
 
 import { SlSocialFacebook, SlSocialGithub, SlSocialInstagram, SlSocialLinkedin, SlSocialTwitter } from "react-icons/sl";
 import Link from "next/link";
+import ContactModal from "./ContactModal";
+import AnimatedText from "./Effects/AnimatedText";
 const SocialLink = ({ href, icon, index, isDarkMode }) => (
     <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -249,6 +253,7 @@ const Contact = () => {
     const { isDarkMode } = useTheme();
     const svgRef = useRef(null);
     const dizzyIsPlaying = useRef(false);
+    const [contactOpen, setContactOpen] = useState(false);
 
     useEffect(() => {
         const dom = {
@@ -277,8 +282,11 @@ const Contact = () => {
         gsap.set(dom.me, { opacity: 1 });
 
         const introTl = gsap.timeline({
-            delay: 0.5,
+            paused: true,      // ← ye add karo
+            delay: 0.3,        // ← 0.5 se 0.3
             onComplete: () => {
+            // delay: 0.5,
+            // onComplete: () => {
                 window.addEventListener("mousemove", handleMouseMove);
                 blinkTl.play();
             }
@@ -287,6 +295,11 @@ const Contact = () => {
         introTl
             .from(dom.me, { duration: 1, yPercent: 100, ease: "elastic.out(0.5, 0.4)" })
             .from([dom.head, dom.hairBack, ...dom.shadows], { duration: 0.9, yPercent: 10, ease: "elastic.out(0.58, 0.25)" }, 0.1);
+
+        const io = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting) { introTl.play(); io.disconnect(); }
+        }, { threshold: 0.35 });
+        io.observe(svgRef.current);
 
         const blinkTl = gsap.timeline({ repeat: -1, repeatDelay: 5, paused: true });
         blinkTl
@@ -313,6 +326,7 @@ const Contact = () => {
 
         return () => {
             window.removeEventListener("mousemove", handleMouseMove);
+            io.disconnect();
             introTl.kill();
             blinkTl.kill();
         };
@@ -322,7 +336,7 @@ const Contact = () => {
         <div id="contact" className={`min-h-screen transition-colors duration-1000 flex items-center justify-center p-4 md:p-6 font-sans overflow-hidden ${isDarkMode ? "bg-[#1a0f21]" : "bg-[#94E1D4]"}`}>
             {/* Main Card: flex-col on mobile, flex-row on desktop. h-auto on mobile, fixed h on desktop */}
 
-            <style>
+            {/* <style>
                 {`
   svg {
     color-scheme: light !important;
@@ -332,18 +346,26 @@ const Contact = () => {
     forced-color-adjust: none !important;
   }
 `}
-            </style>
+            </style> */}
             
             <div className={`w-full max-w-6xl min-h-[600px] lg:h-[580px] relative flex flex-col lg:flex-row shadow-sm rounded-sm overflow-visible transition-colors duration-1000 ${isDarkMode ? "bg-[#2d1b36]" : "bg-white"}`}>
 
                 {/* Left Side Content: Center text on mobile, Left align on desktop */}
                 <div className="flex-[1.2] p-8 md:p-12 lg:p-20 z-20 flex flex-col justify-center lg:justify-start select-none">
                     <h2 className={`text-3xl md:text-[2.6rem] font-bold mb-6 md:mb-8 leading-tight transition-colors duration-1000 ${isDarkMode ? "text-white" : "text-[#333]"}`}>
-                        I’m always up for a chat.
+                        {/* I’m always up for a chat. */}
+                        <AnimatedText text="I’m always up for a chat." by="word" stagger={0.08} />
                     </h2>
                     <div className="space-y-4 mb-6 md:mb-10">
                         <p className={`text-lg md:text-[1.3rem] transition-colors duration-1000 ${isDarkMode ? "text-purple-100/70" : "text-[#333]"}`}>
-                            <span className={`font-bold border-b-[4px] md:border-b-[5px] pb-1 cursor-pointer hover:opacity-70 transition-all duration-1000 ${isDarkMode ? "border-purple-500" : "border-[#94E1D4]"}`}>Pop me an email</span> at hi@avani.codes
+                            {/* <span className={`font-bold border-b-[4px] md:border-b-[5px] pb-1 cursor-pointer hover:opacity-70 transition-all duration-1000 ${isDarkMode ? "border-purple-500" : "border-[#94E1D4]"}`}>Pop me an email</span> at hi@avani.codes */}
+                            <button
+                                type="button"
+                                onClick={() => setContactOpen(true)}
+                                className={`font-bold border-b-[4px] md:border-b-[5px] pb-1 cursor-pointer hover:opacity-70 transition-all duration-1000 ${isDarkMode ? "border-purple-500" : "border-[#94E1D4]"}`}
+                            >
+                                Pop me an email
+                            </button> at avanitejani@gmail.com
                             <br />
                             <br />
                             <span>or give me a shout on social media.</span>
@@ -376,15 +398,16 @@ const Contact = () => {
                     {/* Background Text: Smaller and relative on mobile, Absolute on desktop */}
                     <div className="relative lg:absolute bottom-0 lg:bottom-[-30px] left-0 lg:left-16 mt-4 lg:mt-0">
                         <h1 className={`text-5xl md:text-7xl lg:text-[9.5rem] font-black leading-none tracking-tighter transition-colors duration-1000 ${isDarkMode ? "text-white/10" : "text-[#333]"}`}>
-                            Hey there!
+                            {/* Hey there! */}
+                            <AnimatedText text="Hey there!" by="char" delay={0.3} stagger={0.06} />
                         </h1>
                     </div>
                 </div>
 
                 {/* Right Side Animation: Responsive scaling for SVG and Blob */}
                 <div className="flex-1 relative flex items-center justify-center overflow-visible py-10 lg:py-0" style={{
-                    colorScheme: 'light only', // Safari के लिए विशेष
-                    forcedColorAdjust: 'none'
+                    // colorScheme: 'light only', // Safari के लिए विशेष
+                    // forcedColorAdjust: 'none'
                 }}>
                     {/* Background Blob: Smaller on mobile */}
                     <div className={`absolute w-[280px] h-[220px] md:w-[400px] md:h-[300px] lg:w-[460px] lg:h-[360px] transition-all duration-1000 blur-3xl opacity-40 ${isDarkMode ? "bg-purple-600" : "bg-[#94E1D4]"}`}
@@ -394,10 +417,10 @@ const Contact = () => {
                     {/* SVG: Scaled via max-width to stay within container */}
                     <svg ref={svgRef} viewBox="0 10 211.73 180" className="w-full max-w-[300px] md:max-w-[400px] lg:max-w-[450px] h-auto z-10 overflow-visible drop-shadow-2xl"
                         style={{
-                            colorScheme: "light", 
-                            forcedColorAdjust: "none", 
-                            WebkitTapHighlightColor: "transparent",
-                            WebkitPrintColorAdjust: "exact"
+                            // colorScheme: "light", 
+                            // forcedColorAdjust: "none", 
+                            // WebkitTapHighlightColor: "transparent",
+                            // WebkitPrintColorAdjust: "exact"
                         }}>
                         <defs>
                             <clipPath id="background-clip">
@@ -462,6 +485,9 @@ const Contact = () => {
                 </div>
 
             </div>
+
+            <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} isDarkMode={isDarkMode} />
+        
         </div>
     );
 };
