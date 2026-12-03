@@ -327,7 +327,8 @@ const About = () => { // Prop se isDarkMode hata diya kyunki ab context use ho r
     // Global Theme Connection
     const { isDarkMode } = useTheme();
 
-    const skills = ["Next.js", "React.js", "TypeScript", "Tailwind", "Django", "Python", "API", "GSAP"];
+    const skills = ["Next.js", "React.js", "TypeScript", "JavaScript(ES6 +)", "Tailwind", "Django", "HTML5", "RESTful API Integration", "CSS3", "Responsive UI Design", "Ant Design", "Bootstrap"];
+    const Familiarskills = ["Python", "Django", "SQL"];
 
     // SVG Circuit Path for the background
     const circuitPath = "M0,100 L50,100 L70,80 L120,80 L140,100 L200,100";
@@ -413,7 +414,7 @@ const About = () => { // Prop se isDarkMode hata diya kyunki ab context use ho r
                 >
                     <div className="inline-block px-4 py-1 rounded-full border border-emerald-500/30 mb-6">
                         <span className={`text-xs font-mono tracking-widest uppercase ${isDarkMode ? "text-[#6fdcbf]" : "text-[#467b6c]"}`}>
-                            System.Identity_Module.v2
+                            Meet the Creator
                         </span>
                     </div>
 
@@ -449,6 +450,23 @@ const About = () => { // Prop se isDarkMode hata diya kyunki ab context use ho r
                             </p>
                             <ul className="grid grid-cols-2 gap-x-4 gap-y-2 font-mono text-sm">
                                 {skills.map((skill, i) => (
+                                    <motion.li
+                                        key={skill}
+                                        whileHover={{ x: 5 }}
+                                        className="flex items-center gap-2 transition-colors hover:text-emerald-500"
+                                    >
+                                        <span className={isDarkMode ? "text-[#6fdcbf]" : "text-[#467b6c]"}>▹</span> {skill}
+                                    </motion.li>
+                                ))}
+                            </ul>
+                        </div>
+
+                        <div className="pt-4">
+                            <p className={`text-sm font-mono uppercase tracking-widest mb-4 ${isDarkMode ? "text-purple-300" : "text-gray-500"}`}>
+                                Familiar With:
+                            </p>
+                            <ul className="grid grid-cols-3 gap-x-4 gap-y-2 font-mono text-sm">
+                                {Familiarskills.map((skill, i) => (
                                     <motion.li
                                         key={skill}
                                         whileHover={{ x: 5 }}

@@ -71,6 +71,7 @@ export const viewport = {
   colorScheme: "light dark",
 };
 
+
 export default function RootLayout({ children }) {
   return (
     <html lang="en" style={{ scrollbarWidth: 'none' }}>
