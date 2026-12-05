@@ -6592,7 +6592,8 @@ const Herosection = () => {
                             className="font-mono text-sm md:text-base font-bold tracking-tight mb-2 flex items-center gap-2 justify-center md:justify-start"
                             style={{ color: isDarkMode ? "#dab2ff" : "#657e86" }}
                         >
-                            Hi, my name is
+                            {/* Hi, my name is */}
+                            Hello, World! I'm
                             <motion.span
                                 aria-hidden="true"
                                 className="inline-block"
@@ -6708,12 +6709,30 @@ const Herosection = () => {
                             />
                         </motion.button>
 
-                        <motion.button
+                        {/* <motion.button
                             whileHover={{ scale: 1.05, backgroundColor: isDarkMode ? "rgba(255,255,255,0.1)" : "rgba(0,0,0,0.05)" }}
                             className={`w-full sm:w-auto px-6 py-3 md:px-10 md:py-4 rounded-xl font-black border-2 transition-all text-sm tracking-widest uppercase ${isDarkMode ? 'border-white text-white' : 'border-[#467b6c] text-[#467b6c]'}`}
                         >
                             Resume
-                        </motion.button>
+                        </motion.button> */}
+                        <motion.a
+                            href="/projects/Avani_Tejani_Resume.pdf"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            whileHover={{
+                                scale: 1.05,
+                                backgroundColor: isDarkMode
+                                    ? "rgba(255,255,255,0.1)"
+                                    : "rgba(0,0,0,0.05)"
+                            }}
+                            whileTap={{ scale: 0.95 }}
+                            className={`inline-block px-6 py-3 md:px-10 md:py-4 rounded-xl font-black border-2 transition-all text-sm tracking-widest uppercase text-center ${isDarkMode
+                                    ? 'border-white text-white'
+                                    : 'border-[#467b6c] text-[#467b6c]'
+                                }`}
+                        >
+                            Resume
+                        </motion.a>
                     </motion.div>
                 </div>
             </main>
