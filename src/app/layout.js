@@ -74,7 +74,8 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" style={{ scrollbarWidth: 'none' }}>
+    // <html lang="en" style={{ scrollbarWidth: 'none' }}>
+      <html lang="en" style={{ scrollbarWidth: "none", colorScheme: "light dark" }}>
       <head>
         <link rel="icon" href="/img/a.ico" />
         <meta name="color-scheme" content="light dark" />

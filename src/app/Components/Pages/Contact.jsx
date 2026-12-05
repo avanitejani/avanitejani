@@ -453,10 +453,7 @@ const Contact = () => {
                         //     // WebkitTapHighlightColor: "transparent",
                         //     // WebkitPrintColorAdjust: "exact"
                         // }}>
-                        style={{
-                            colorScheme: isDarkMode ? "dark" : "only light",
-                            forcedColorAdjust: "none",
-                        }}>
+                        style={{ colorScheme: "light dark", forcedColorAdjust: "none" }}>
                         <defs>
                             <clipPath id="background-clip">
                                 <path d="M39 153.73s31.57 19.71 77.26 15.21 90.18-37.23 90.36-72.33-8.82-80.28-33.59-86.29C136.84-6.57 114.13-5.82 88-2.82S34.73 11.45 16.71 48.24C-1.5 66.64-4.88 125.2 39 153.73z" fill="none" />
