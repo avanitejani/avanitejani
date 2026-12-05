@@ -13,6 +13,13 @@ export const ThemeProvider = ({ children }) => {
         document.documentElement.setAttribute("data-theme", savedTheme);
     }, []);
 
+
+    const [isDarkMode, setIsDarkMode] = useState(false); 
+
+    useEffect(() => {
+        document.documentElement.style.colorScheme = isDarkMode ? "dark" : "only light";
+    }, [isDarkMode]);
+
     // 2. Toggle function jo har jagah kaam karega
     const toggleTheme = () => {
         const newTheme = theme === "light" ? "dark" : "light";

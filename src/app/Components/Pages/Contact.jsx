@@ -225,6 +225,35 @@ import { SlSocialFacebook, SlSocialGithub, SlSocialInstagram, SlSocialLinkedin, 
 import Link from "next/link";
 import ContactModal from "./ContactModal";
 import AnimatedText from "./Effects/AnimatedText";
+
+const AnimatedChars = ({ text, delay = 0, stagger = 0.06 }) => (
+    <motion.span
+        aria-label={text}
+        className="inline-block"
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={{ hidden: {}, show: { transition: { delayChildren: delay, staggerChildren: stagger } } }}
+    >
+        {text.split(" ").map((word, w) => (
+            <span key={w} aria-hidden="true" className="inline-block whitespace-nowrap mr-[0.25em]">
+                {word.split("").map((ch, i) => (
+                    <motion.span
+                        key={i}
+                        className="inline-block"
+                        variants={{
+                            hidden: { opacity: 0, y: 40 },
+                            show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 200, damping: 18 } },
+                        }}
+                    >
+                        {ch}
+                    </motion.span>
+                ))}
+            </span>
+        ))}
+    </motion.span>
+);
+
 const SocialLink = ({ href, icon, index, isDarkMode }) => (
     <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -276,7 +305,8 @@ const Contact = () => {
             glasses: svgRef.current.querySelector(".glasses"),
         };
 
-        gsap.set(".bg", { transformOrigin: "50% 50%" });
+        // gsap.set(".bg", { transformOrigin: "50% 50%" });
+        gsap.set(svgRef.current.querySelector(".bg"), { transformOrigin: "50% 50%" });
         gsap.set(dom.ears[0], { transformOrigin: "100% 50%" });
         gsap.set(dom.ears[1], { transformOrigin: "0% 50%" });
         gsap.set(dom.me, { opacity: 1 });
@@ -399,7 +429,8 @@ const Contact = () => {
                     <div className="relative lg:absolute bottom-0 lg:bottom-[-30px] left-0 lg:left-16 mt-4 lg:mt-0">
                         <h1 className={`text-5xl md:text-7xl lg:text-[9.5rem] font-black leading-none tracking-tighter transition-colors duration-1000 ${isDarkMode ? "text-white/10" : "text-[#333]"}`}>
                             {/* Hey there! */}
-                            <AnimatedText text="Hey there!" by="char" delay={0.3} stagger={0.06} />
+                            {/* <AnimatedText text="Hey there!" by="char" delay={0.3} stagger={0.06} /> */}
+                            <AnimatedChars text="Hey there!" delay={0.3} stagger={0.06} />
                         </h1>
                     </div>
                 </div>
@@ -416,11 +447,15 @@ const Contact = () => {
 
                     {/* SVG: Scaled via max-width to stay within container */}
                     <svg ref={svgRef} viewBox="0 10 211.73 180" className="w-full max-w-[300px] md:max-w-[400px] lg:max-w-[450px] h-auto z-10 overflow-visible drop-shadow-2xl"
+                        // style={{
+                        //     // colorScheme: "light", 
+                        //     // forcedColorAdjust: "none", 
+                        //     // WebkitTapHighlightColor: "transparent",
+                        //     // WebkitPrintColorAdjust: "exact"
+                        // }}>
                         style={{
-                            // colorScheme: "light", 
-                            // forcedColorAdjust: "none", 
-                            // WebkitTapHighlightColor: "transparent",
-                            // WebkitPrintColorAdjust: "exact"
+                            colorScheme: isDarkMode ? "dark" : "only light",
+                            forcedColorAdjust: "none",
                         }}>
                         <defs>
                             <clipPath id="background-clip">

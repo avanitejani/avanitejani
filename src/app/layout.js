@@ -55,11 +55,11 @@
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { SidebarProvider } from "./data/SidebarProvider";
-import { ThemeProvider } from "../../ThemeContext";
 import CursorEffects from "./Components/Pages/Effects/CursorEffects";
 import ScrollProgress from "./Components/Pages/Effects/ScrollProgress";
 import ScrollTopButton from "./Components/Pages/Effects/ScrollTopButton";
 import CustomCursor from "./Components/Pages/Effects/CustomCursor";
+import { ThemeProvider } from "../../ThemeContext";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
@@ -77,6 +77,8 @@ export default function RootLayout({ children }) {
     <html lang="en" style={{ scrollbarWidth: 'none' }}>
       <head>
         <link rel="icon" href="/img/a.ico" />
+        <meta name="color-scheme" content="light dark" />
+        <meta name="darkreader-lock" />
       </head>
 
       <body>
