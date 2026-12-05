@@ -150,11 +150,11 @@ export const projects = [
         // ]),
         screens: shots("medical", [
             // ---------- Landing ----------
-            ["md1.png", "Landing Page",
-                "Full landing page: hero, services, health journey, departments with opening hours, health tips slider, blog and footer.",
+            ["md1.png", "MEDENDx Landing Page",
+                "AI-powered medical and dental management software landing page: hero, practice management, solutions slider, appointment booking, services and latest articles.",
                 "Landing"],
-            ["md2.png", "Connected software",
-                "AI, dental, HRMS, HMS",
+            ["md2.png", "Connected Platforms (Login Menu)",
+                "One MEDENDx website connects four separate web apps: AI, Dental, HRMS and HMS. The Login menu takes each user to the right portal.",
                 "Landing"],
         ]),
 
@@ -188,9 +188,12 @@ export const projects = [
         // ]),
 
         screens: shots("dicom", [
-            ["dicom1.png", "Main Viewer", "Scan view with zoom, pan and window/level tools.", "Viewer"],
-            ["Medendx-DCM.webm", "CRUD Walkthrough (Video)", "Create, view, update and delete studies and annotations, shown live.", "Demo", "dicom2-poster.png"],
-            // aur video/image bas ek line aur
+            ["dicom1.png", "Login Page",
+                "Secure sign-in for the DICOM viewer with username, password and show/hide password.",
+                "Auth"],
+            ["Medendx-DCM.webm", "Workflow Demo (Video)",
+                "Live walkthrough: create, view, update and delete studies, analyse X-rays and add notes.",
+                "Demo", "dicom2-poster.png"],
         ]),
     },
     {

@@ -363,8 +363,13 @@ const Contact = () => {
     }, []);
 
     return (
-        <div id="contact" className={`min-h-screen transition-colors duration-1000 flex items-center justify-center p-4 md:p-6 font-sans overflow-hidden ${isDarkMode ? "bg-[#1a0f21]" : "bg-[#94E1D4]"}`}>
-            {/* Main Card: flex-col on mobile, flex-row on desktop. h-auto on mobile, fixed h on desktop */}
+        // <div id="contact" className={`min-h-screen transition-colors duration-1000 flex items-center justify-center p-4 md:p-6 font-sans overflow-hidden ${isDarkMode ? "bg-[#1a0f21]" : "bg-[#94E1D4]"}`}>
+        <div
+            id="contact"
+            className={`relative w-full max-w-full min-h-screen transition-colors duration-1000 flex items-center justify-center p-4 md:p-6 font-sans overflow-hidden ${isDarkMode ? "bg-[#1a0f21]" : "bg-[#94E1D4]"
+                }`}
+        > 
+        {/* Main Card: flex-col on mobile, flex-row on desktop. h-auto on mobile, fixed h on desktop */ }
 
             {/* <style>
                 {`
@@ -410,11 +415,11 @@ const Contact = () => {
                         </div> */}
                         <div className="flex flex-wrap gap-4 md:gap-6">
                             {[
-                                { icon: <SlSocialLinkedin />, href: "https://linkedin.com", label: "LinkedIn" },
-                                { icon: <SlSocialGithub />, href: "https://github.com", label: "Github" },
-                                { icon: <SlSocialInstagram />, href: "https://instagram.com", label: "Instagram" },
-                                { icon: <SlSocialTwitter />, href: "https://twitter.com", label: "Twitter" },
-                                { icon: <SlSocialFacebook />, href: "https://facebook.com", label: "Facebook" },
+                                { icon: <SlSocialLinkedin />, href: "linkedin.com/in/avani-tejani-564a20276", label: "LinkedIn" },
+                                { icon: <SlSocialGithub />, href: "https://github.com/avanitejani", label: "Github" },
+                                { icon: <SlSocialInstagram />, href: "https://www.instagram.com/avanitejani/", label: "Instagram" },
+                                // { icon: <SlSocialTwitter />, href: "https://twitter.com", label: "Twitter" },
+                                { icon: <SlSocialFacebook />, href: "https://www.facebook.com/avani.tejani.92/", label: "Facebook" },
                             ].map((social, idx) => (
                                 <SocialLink
                                     key={idx}
